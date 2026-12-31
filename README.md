@@ -100,6 +100,6 @@ A taxa de chegada é constante ao longo do dia (sem horário de pico) e há uma 
 | `fila.c` | Fila encadeada |
 | `estatistica.c` | Sorteio, QuickSort, medidas e Erlang C |
 
-##Autoria
+## Autoria
 
 Desenvolvido por Alice Firmino.

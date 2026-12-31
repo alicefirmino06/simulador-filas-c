@@ -5,19 +5,13 @@ Simulador de eventos que une **Estrutura de Dados** e **Estatística** para resp
 
 ## Como funciona
 
-Estrutura de Dados e Algoritmos (EDA) e Linguagem C
+### Estrutura de Dados e Linguagem C
 
--Fila FIFO dinâmica (fila.h / fila.c): quem não encontra caixa livre entra em uma fila implementada como lista encadeada simples, com alocação e liberação dinâmica de memória (malloc e free).
--QuickSort (estatistica.h / estatistica.c): implementado do zero para ordenar as médias diárias e calcular o percentil 95 (dia ruim).
--Modularização: código organizado em arquivos de cabeçalho (include/) e implementação (src/).
+Quando um cliente chega e não encontra caixa livre, ele entra em uma fila FIFO (o primeiro a chegar é o primeiro a ser atendido), implementada como uma lista encadeada simples, com alocação e liberação dinâmica de memória por meio de `malloc` e `free`. Para calcular o percentil 95 das esperas diárias, que representa um "dia ruim", o projeto usa um QuickSort implementado do zero. O código é modularizado, com os arquivos de cabeçalho em `include/` e as implementações em `src/`.
 
-Estatística e Simulação
+### Estatística e Simulação
 
--As chegadas seguem um processo de Poisson (intervalos exponenciais) e os atendimentos têm duração exponencial, sorteada pelo método da transformada inversa.
--Cada cenário é repetido por muitos dias (Monte Carlo), e a espera média vem com intervalo de confiança de 95%.
--Todos os números de caixas são testados com os mesmos clientes (números aleatórios comuns), o que torna a comparação mais justa.
--O resultado é comparado com a fórmula teórica da fila M/M/c (Erlang C).
-
+As chegadas dos clientes seguem um processo de Poisson, com intervalos exponenciais entre uma chegada e outra, e a duração dos atendimentos também é exponencial, com os valores sorteados pelo método da transformada inversa. Cada cenário é repetido por muitos dias (simulação de Monte Carlo), e a espera média é apresentada com um intervalo de confiança de 95%. Para que a comparação seja mais justa, todas as quantidades de caixas são testadas com os mesmos clientes, técnica conhecida como números aleatórios comuns. Por fim, os resultados são comparados com a fórmula teórica da fila M/M/c (Erlang C).
 ## Como compilar e rodar
 
 ```Windows/PowerShell:
